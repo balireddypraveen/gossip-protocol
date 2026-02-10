@@ -1,0 +1,16 @@
+# Binaries
+gossip-node
+*.exe
+*.out
+
+# Temp files
+docker-compose-benchmark.yml
+*.tmp
+
+# OS files
+.DS_Store
+Thumbs.db
+
+.idea/
+/.idea/
+.idea/

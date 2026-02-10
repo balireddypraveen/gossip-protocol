@@ -1,0 +1,132 @@
+version: '3.8'
+
+services:
+  node-1:
+    build: .
+    container_name: gossip-node-1
+    environment:
+      - NODE_ID=node-1
+      - PORT=8080
+      - PEERS=node-2:8080,node-3:8080,node-4:8080,node-5:8080,node-6:8080,node-7:8080,node-8:8080,node-9:8080
+      - GOSSIP_INTERVAL_MIN=1s
+      - GOSSIP_INTERVAL_MAX=3s
+    ports:
+      - "8081:8080"
+    networks:
+      - gossip-network
+
+  node-2:
+    build: .
+    container_name: gossip-node-2
+    environment:
+      - NODE_ID=node-2
+      - PORT=8080
+      - PEERS=node-1:8080,node-3:8080,node-4:8080,node-5:8080,node-6:8080,node-7:8080,node-8:8080,node-9:8080
+      - GOSSIP_INTERVAL_MIN=1s
+      - GOSSIP_INTERVAL_MAX=3s
+    ports:
+      - "8082:8080"
+    networks:
+      - gossip-network
+
+  node-3:
+    build: .
+    container_name: gossip-node-3
+    environment:
+      - NODE_ID=node-3
+      - PORT=8080
+      - PEERS=node-1:8080,node-2:8080,node-4:8080,node-5:8080,node-6:8080,node-7:8080,node-8:8080,node-9:8080
+      - GOSSIP_INTERVAL_MIN=1s
+      - GOSSIP_INTERVAL_MAX=3s
+    ports:
+      - "8083:8080"
+    networks:
+      - gossip-network
+
+  node-4:
+    build: .
+    container_name: gossip-node-4
+    environment:
+      - NODE_ID=node-4
+      - PORT=8080
+      - PEERS=node-1:8080,node-2:8080,node-3:8080,node-5:8080,node-6:8080,node-7:8080,node-8:8080,node-9:8080
+      - GOSSIP_INTERVAL_MIN=1s
+      - GOSSIP_INTERVAL_MAX=3s
+    ports:
+      - "8084:8080"
+    networks:
+      - gossip-network
+
+  node-5:
+    build: .
+    container_name: gossip-node-5
+    environment:
+      - NODE_ID=node-5
+      - PORT=8080
+      - PEERS=node-1:8080,node-2:8080,node-3:8080,node-4:8080,node-6:8080,node-7:8080,node-8:8080,node-9:8080
+      - GOSSIP_INTERVAL_MIN=1s
+      - GOSSIP_INTERVAL_MAX=3s
+    ports:
+      - "8085:8080"
+    networks:
+      - gossip-network
+
+  node-6:
+    build: .
+    container_name: gossip-node-6
+    environment:
+      - NODE_ID=node-6
+      - PORT=8080
+      - PEERS=node-1:8080,node-2:8080,node-3:8080,node-4:8080,node-5:8080,node-7:8080,node-8:8080,node-9:8080
+      - GOSSIP_INTERVAL_MIN=1s
+      - GOSSIP_INTERVAL_MAX=3s
+    ports:
+      - "8086:8080"
+    networks:
+      - gossip-network
+
+  node-7:
+    build: .
+    container_name: gossip-node-7
+    environment:
+      - NODE_ID=node-7
+      - PORT=8080
+      - PEERS=node-1:8080,node-2:8080,node-3:8080,node-4:8080,node-5:8080,node-6:8080,node-8:8080,node-9:8080
+      - GOSSIP_INTERVAL_MIN=1s
+      - GOSSIP_INTERVAL_MAX=3s
+    ports:
+      - "8087:8080"
+    networks:
+      - gossip-network
+
+  node-8:
+    build: .
+    container_name: gossip-node-8
+    environment:
+      - NODE_ID=node-8
+      - PORT=8080
+      - PEERS=node-1:8080,node-2:8080,node-3:8080,node-4:8080,node-5:8080,node-6:8080,node-7:8080,node-9:8080
+      - GOSSIP_INTERVAL_MIN=1s
+      - GOSSIP_INTERVAL_MAX=3s
+    ports:
+      - "8088:8080"
+    networks:
+      - gossip-network
+
+  node-9:
+    build: .
+    container_name: gossip-node-9
+    environment:
+      - NODE_ID=node-9
+      - PORT=8080
+      - PEERS=node-1:8080,node-2:8080,node-3:8080,node-4:8080,node-5:8080,node-6:8080,node-7:8080,node-8:8080
+      - GOSSIP_INTERVAL_MIN=1s
+      - GOSSIP_INTERVAL_MAX=3s
+    ports:
+      - "8089:8080"
+    networks:
+      - gossip-network
+
+networks:
+  gossip-network:
+    driver: bridge
